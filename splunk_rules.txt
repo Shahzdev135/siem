@@ -1,0 +1,31 @@
+
+# Encoded PowerShell Execution
+
+index=main "*powershell.exe*" "-enc"
+| table _time, _raw
+
+
+# PowerShell Reverse Shell
+
+index=main "TCPClient" OR "GetStream"
+| table _time, _raw
+
+
+# Windows Brute Force Login
+
+index=main "EventID>4625"
+| stats count by _raw
+| where count >= 3
+
+
+# Suspicious Process Execution 
+
+index=main "explorer.exe" "cmd.exe"
+| table _time, _raw
+
+
+# SQL Injection Attempt
+
+index=main sourcetype=access_combined
+("select" OR "union" OR "drop%20table")
+| table _time, clientip, uri
